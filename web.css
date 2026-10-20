@@ -1,0 +1,30 @@
+html,
+body,
+#root {
+  font-family: Outfit_400Regular, sans-serif;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: rgb(var(--brand-500));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--secondary-500));
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--brand-500)) transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
