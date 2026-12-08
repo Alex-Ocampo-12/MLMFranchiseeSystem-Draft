@@ -14,6 +14,7 @@ export interface InputProps extends Omit<TextInputProps, "className"> {
   icon?: LucideIcon;
   suffix?: string;
   className?: string;
+  labelClassName?: string;
 }
 
 export function Input({
@@ -25,6 +26,7 @@ export function Input({
   suffix,
   secureTextEntry,
   className = "",
+  labelClassName = "",
   editable = true,
   multiline = false,
   onFocus,
@@ -43,7 +45,7 @@ export function Input({
   return (
     <View className={"min-w-0 " + className}>
       {label ? (
-        <Label nativeID={id} required={required}>
+        <Label nativeID={id} required={required} className={labelClassName}>
           {label}
         </Label>
       ) : null}

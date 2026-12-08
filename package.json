@@ -16,6 +16,7 @@
     "export:android": "expo export --platform android --output-dir dist/android"
   },
   "dependencies": {
+    "@expo-google-fonts/kaushan-script": "^0.4.1",
     "@expo-google-fonts/outfit": "^0.4.3",
     "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
     "@expo/metro-runtime": "~57.0.17",

@@ -15,6 +15,7 @@ module.exports = {
       fontFamily: {
         sans: ["Outfit_400Regular", "sans-serif"],
         secondary: ["PlusJakartaSans_400Regular", "sans-serif"],
+        script: ["KaushanScript_400Regular", "cursive"],
       },
       fontSize: {
         xs: ["0.75rem", { lineHeight: "1rem" }],

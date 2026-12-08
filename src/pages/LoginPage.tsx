@@ -1,22 +1,26 @@
 import { useState } from "react";
-import { Redirect, type Href } from "expo-router";
-import { ArrowRight, LockKeyhole, Mail } from "lucide-react-native";
+import { Link, Redirect, type Href } from "expo-router";
 import { View } from "react-native";
 import { Text } from "@/components/typography/Text";
 import { AuthLayout } from "@/layout/AuthLayout";
 import { useAuth } from "@/context/AuthContext";
+import { Checkbox } from "@/components/form/Checkbox";
+import { ErrorField } from "@/components/form/ErrorField";
 import { Input } from "@/components/form/Input";
 import { Button } from "@/components/form/Button";
 import { PageMeta } from "@/components/breadcrumb/PageMeta";
 import { isEmail } from "@/utils/format";
 import { LoadingScreen } from "./LoadingScreen";
 import { authorizedLanding } from "@/config/authorizeMenus";
+import { LogIn } from "lucide-react-native";
+
 export function LoginPage() {
   const { user, loading, signIn, returnTo } = useAuth();
   const [email, setEmail] = useState(""),
     [password, setPassword] = useState("");
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   if (loading) return <LoadingScreen />;
   if (user)
     return <Redirect href={authorizedLanding(user.access, returnTo) as Href} />;
@@ -37,57 +41,87 @@ export function LoginPage() {
       setBusy(false);
     }
   };
+
   return (
     <AuthLayout>
       <PageMeta title="Sign in" />
-      <Text className="mb-3 text-xs font-bold uppercase tracking-[2px] text-brand-600">
-        Welcome to your workspace
-      </Text>
       <Text
         accessibilityRole="header"
-        className="text-3xl font-semibold tracking-tight text-ink"
+        className="mb-6 self-center font-script text-5xl leading-[1.2] text-white"
+        style={{
+          textShadowColor: "#ca5d0f",
+          textShadowOffset: { width: 2, height: 2 },
+          textShadowRadius: 1,
+        }}
       >
-        {"Welcome back."}
+        Welcome!
       </Text>
-      <Text className="mb-8 mt-4 text-sm leading-6 text-muted">
-        Sign in to manage franchisee records, branch operations, orders and
-        inventory.
-      </Text>
-      <View className="gap-5">
-        <Input
-          label="Email address"
-          icon={Mail}
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoComplete="email"
-          editable={!busy}
-          required
-        />
-        <Input
-          label="Password"
-          icon={LockKeyhole}
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-          editable={!busy}
-          onSubmitEditing={submit}
-          required
-        />
-        {error ? (
-          <Text accessibilityRole="alert" className="text-sm text-red-700">
-            {error}
-          </Text>
-        ) : null}
-        <Button
-          loading={busy}
-          icon={ArrowRight}
-          iconPosition="end"
-          onPress={submit}
+      <View className="w-full rounded-lg border border-white/25 bg-brand-25/25 p-6">
+        <Text className="mb-5 text-center text-xs font-bold uppercase tracking-[2px] text-brand-200">
+          Member login
+        </Text>
+        <View className="gap-4">
+          <Input
+            labelClassName="text-white"
+            label="Email"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoComplete="email"
+            editable={!busy}
+            required
+          />
+          <Input
+            labelClassName="text-white"
+            label="Password"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+            editable={!busy}
+            onSubmitEditing={submit}
+            required
+          />
+          <View className="flex-row flex-wrap items-center justify-between gap-2">
+            <Checkbox
+              checked={rememberMe}
+              label="Remember me"
+              onCheckedChange={setRememberMe}
+              disabled={busy}
+            />
+            <Link
+              href="mailto:joycedrafttadiosa@gmail.com?subject=Password%20reset%20request"
+              accessibilityLabel="Email the developer to reset your password"
+              className="justify-center text-xs font-medium text-brand-100 underline hover:text-white web:focus-visible:outline-none web:focus-visible:ring-2 web:focus-visible:ring-secondary-300"
+            >
+              Forgot password?
+            </Link>
+          </View>
+          {error ? <ErrorField message={error} /> : null}
+          <Button
+            color="secondary"
+            loading={busy}
+            onPress={submit}
+            className="mt-1"
+            iconPosition="end"
+            icon={LogIn}
+          >
+            Log in
+          </Button>
+        </View>
+      </View>
+      <View className="mt-6 flex-row flex-wrap items-center justify-center">
+        <Text className="text-xs leading-5 text-brand-100">
+          Need help? Contact a developer{" "}
+        </Text>
+        <Link
+          href="mailto:joycedrafttadiosa@gmail.com"
+          accessibilityLabel="Email the developer"
+          className="text-xs font-semibold leading-5 text-brand-100 underline hover:text-white web:focus-visible:outline-none web:focus-visible:ring-2 web:focus-visible:ring-secondary-300"
         >
-          Sign in
-        </Button>
+          here
+        </Link>
+        <Text className="text-xs leading-5 text-brand-100">.</Text>
       </View>
     </AuthLayout>
   );

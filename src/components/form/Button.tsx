@@ -33,13 +33,13 @@ const colors = {
     },
   },
   secondary: {
-    primary: "border-secondary-200 bg-secondary-100",
+    primary: "border-secondary-600 bg-secondary-600",
     outline: "border-secondary-300 bg-white",
     "striped-outline": "border-dashed border-secondary-300 bg-transparent",
     text: "border-transparent bg-transparent",
     interaction: {
       primary:
-        "hover:border-secondary-300 hover:bg-secondary-200 active:bg-secondary-300",
+        "hover:border-secondary-700 hover:bg-secondary-700 active:bg-secondary-800",
       outline:
         "hover:border-secondary-400 hover:bg-secondary-50 active:bg-secondary-100",
       "striped-outline": "hover:bg-secondary-50 active:bg-secondary-100",
@@ -84,7 +84,7 @@ export function Button({
   const appearance = variant === "danger" ? "primary" : variant;
   const blocked = disabled || loading;
   const iconOnly = iconPosition === "icon-only";
-  const inverse = appearance === "primary" && palette !== "secondary";
+  const inverse = appearance === "primary";
   const tone = inverse
     ? "brand-25"
     : palette === "secondary"

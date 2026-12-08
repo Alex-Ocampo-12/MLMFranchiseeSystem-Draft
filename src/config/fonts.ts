@@ -6,6 +6,8 @@ import { PlusJakartaSans_400Regular } from "@expo-google-fonts/plus-jakarta-sans
 import { PlusJakartaSans_500Medium } from "@expo-google-fonts/plus-jakarta-sans/500Medium";
 import { PlusJakartaSans_600SemiBold } from "@expo-google-fonts/plus-jakarta-sans/600SemiBold";
 import { PlusJakartaSans_700Bold } from "@expo-google-fonts/plus-jakarta-sans/700Bold";
+import { KaushanScript_400Regular } from "@expo-google-fonts/kaushan-script/400Regular";
+
 export const appFonts = {
   Outfit_400Regular,
   Outfit_500Medium,
@@ -15,8 +17,11 @@ export const appFonts = {
   PlusJakartaSans_500Medium,
   PlusJakartaSans_600SemiBold,
   PlusJakartaSans_700Bold,
+  KaushanScript_400Regular,
 };
+
 export function fontFamily(className = "") {
+  if (className.includes("font-script")) return "KaushanScript_400Regular";
   const family = className.includes("font-secondary")
     ? "PlusJakartaSans"
     : "Outfit";
