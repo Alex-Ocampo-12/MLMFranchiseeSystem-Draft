@@ -1,18 +1,51 @@
-import { AlertTriangle } from "lucide-react-native";
 import { Icon } from "@/components/Icon";
 import { Text } from "@/components/typography/Text";
+import { noticeStyles } from "@/config/noticeStyles";
+import type { NoticeType } from "@/types/notice";
 import { View } from "react-native";
 
-export function ErrorField({ message }: { message: string }) {
+interface ErrorFieldProps {
+  message: string;
+  title?: string;
+  type?: NoticeType;
+}
+
+export function ErrorField({
+  message,
+  title,
+  type = "error",
+}: ErrorFieldProps) {
+  const appearance = noticeStyles[type];
+  const isUrgent = type === "alert" || type === "error";
+
   return (
     <View
-      accessibilityRole="alert"
-      className="flex-row items-start gap-2 rounded-lg border border-red-500/50 bg-red-300/25 p-3"
+      accessibilityRole={isUrgent ? "alert" : undefined}
+      accessibilityLiveRegion={isUrgent ? "assertive" : "polite"}
+      className={
+        "flex-row items-start gap-2 rounded-lg border p-3 " +
+        appearance.wrapperClassName
+      }
     >
       <View className="pt-0.5">
-        <Icon icon={AlertTriangle} size={14} tone="error" />
+        <Icon icon={appearance.icon} size={14} tone={appearance.iconTone} />
       </View>
-      <Text className="flex-1 text-xs leading-5 text-red-700">{message}</Text>
+      <View className="min-w-0 flex-1 gap-0.5">
+        {title ? (
+          <Text
+            className={
+              "text-xs font-semibold leading-5 " + appearance.textClassName
+            }
+          >
+            {title}
+          </Text>
+        ) : null}
+        <Text
+          className={"text-xs leading-5 " + appearance.textClassName}
+        >
+          {message}
+        </Text>
+      </View>
     </View>
   );
 }
