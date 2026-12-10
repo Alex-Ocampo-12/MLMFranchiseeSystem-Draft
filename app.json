@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Marinduqueño's Litson Manok",
+    "slug": "mlm-franchisee-draft",
+    "scheme": "mlm-draft",
+    "version": "1.0.0",
+    "userInterfaceStyle": "light",
+    "icon": "./public/images/mlm-icon.png",
+    "splash": {
+      "image": "./public/images/mlm-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f7f8f5"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./public/images/mlm-icon.png",
+        "backgroundColor": "#173d2c"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./public/images/mlm-icon.png"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

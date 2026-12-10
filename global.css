@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-25: 249 252 248;
+    --brand-50: 239 247 237;
+    --brand-100: 220 238 216;
+    --brand-200: 188 220 183;
+    --brand-300: 145 195 143;
+    --brand-400: 93 165 102;
+    --brand-500: 46 143 73;
+    --brand-600: 33 115 59;
+    --brand-700: 31 90 49;
+    --brand-800: 27 72 43;
+    --brand-900: 23 61 44;
+    --brand-950: 13 38 27;
+    --secondary-25: 255 252 247;
+    --secondary-50: 255 247 231;
+    --secondary-100: 255 236 199;
+    --secondary-200: 255 214 145;
+    --secondary-300: 255 184 83;
+    --secondary-400: 250 153 39;
+    --secondary-500: 235 125 23;
+    --secondary-600: 202 93 15;
+    --secondary-700: 163 66 17;
+    --secondary-800: 134 53 21;
+    --secondary-900: 111 46 21;
+    --secondary-950: 62 21 8;
+    --canvas: 247 248 245;
+    --ink: 27 43 34;
+    --muted: 91 105 96;
+    --line: 207 216 204;
+    --error: 185 28 28;
+    --info: 29 78 216;
+    --accent: 126 34 206;
+  }
+}
